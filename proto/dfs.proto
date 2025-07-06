@@ -1,0 +1,62 @@
+
+syntax = "proto3";
+
+option go_package = "github.com/zaibon/dfs/proto";
+
+package dfs;
+
+service MetadataService {
+  rpc CreateFile(CreateFileRequest) returns (CreateFileResponse);
+  rpc GetFile(GetFileRequest) returns (GetFileResponse);
+  rpc FinishWrite(FinishWriteRequest) returns (FinishWriteResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+}
+
+service DataService {
+  rpc WriteChunk(WriteChunkRequest) returns (WriteChunkResponse);
+  rpc ReadChunk(ReadChunkRequest) returns (ReadChunkResponse);
+}
+
+// --- MetadataService Messages ---
+message CreateFileRequest {
+  string filename = 1;
+  int64 size = 2;
+}
+message CreateFileResponse {
+  map<string, ChunkLocations> chunks = 1; // chunk_id -> locations
+  int64 chunkSize = 2; // size of each chunk in bytes
+}
+message GetFileRequest {
+  string filename = 1;
+}
+message GetFileResponse {
+  map<string, ChunkLocations> chunks = 1; // chunk_id -> locations
+}
+message FinishWriteRequest {
+  string filename = 1;
+}
+message FinishWriteResponse {}
+message HeartbeatRequest {
+  string server_id = 1;
+  string address = 2;
+  repeated string chunk_ids = 3;
+}
+message HeartbeatResponse {}
+
+// --- DataService Messages ---
+message WriteChunkRequest {
+  string chunk_id = 1;
+  bytes data = 2;
+}
+message WriteChunkResponse {}
+message ReadChunkRequest {
+  string chunk_id = 1;
+}
+message ReadChunkResponse {
+  bytes data = 1;
+}
+
+// --- Shared ---
+message ChunkLocations {
+  repeated string server_addresses = 1;
+}
