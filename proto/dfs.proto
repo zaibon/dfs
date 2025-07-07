@@ -5,10 +5,12 @@ option go_package = "github.com/zaibon/dfs/proto";
 
 package dfs;
 
+
 service MetadataService {
   rpc CreateFile(CreateFileRequest) returns (CreateFileResponse);
   rpc GetFile(GetFileRequest) returns (GetFileResponse);
   rpc FinishWrite(FinishWriteRequest) returns (FinishWriteResponse);
+  rpc DeleteFile(DeleteFileRequest) returns (DeleteFileResponse);
   rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
 }
 
@@ -20,17 +22,23 @@ service DataService {
 // --- MetadataService Messages ---
 message CreateFileRequest {
   string filename = 1;
-  int64 size = 2;
+  uint64 size = 2;
 }
 message CreateFileResponse {
-  map<string, ChunkLocations> chunks = 1; // chunk_id -> locations
-  int64 chunkSize = 2; // size of each chunk in bytes
+  repeated Chunk chunks = 1;
+  uint64 chunkSize = 2; // size of each chunk in bytes
 }
 message GetFileRequest {
   string filename = 1;
 }
 message GetFileResponse {
-  map<string, ChunkLocations> chunks = 1; // chunk_id -> locations
+  repeated Chunk chunks = 1;
+}
+message DeleteFileRequest {
+  string filename = 1;
+}
+message DeleteFileResponse {
+  repeated Chunk chunks = 1;
 }
 message FinishWriteRequest {
   string filename = 1;
@@ -59,4 +67,8 @@ message ReadChunkResponse {
 // --- Shared ---
 message ChunkLocations {
   repeated string server_addresses = 1;
+}
+message Chunk {
+  string id = 1; // unique identifier for the chunk
+  ChunkLocations loc = 2; // size of the chunk in bytes
 }

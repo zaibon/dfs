@@ -9,6 +9,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/zaibon/dfs/metadata/types"
 	"github.com/zaibon/dfs/proto"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
@@ -92,16 +93,22 @@ func (ds *DataServer) StartHeartbeat(metaClient proto.MetadataServiceClient, int
 
 func (ds *DataServer) sendHeartbeat(metaClient proto.MetadataServiceClient) {
 	ds.mu.Lock()
+
 	files, err := os.ReadDir(ds.storageDir)
 	if err != nil {
 		ds.mu.Unlock()
 		log.Printf("failed to list chunks: %v", err)
 		return
 	}
+
 	chunkIDs := make([]string, 0, len(files))
 	for _, f := range files {
 		if !f.IsDir() {
-			chunkIDs = append(chunkIDs, f.Name())
+			chunkID, err := types.ParseChunkID(f.Name())
+			if err != nil {
+				panic(err) //TODO
+			}
+			chunkIDs = append(chunkIDs, chunkID.String())
 		}
 	}
 	ds.mu.Unlock()
@@ -111,8 +118,10 @@ func (ds *DataServer) sendHeartbeat(metaClient proto.MetadataServiceClient) {
 		Address:  ds.address,
 		ChunkIds: chunkIDs,
 	}
+
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
+
 	_, err = metaClient.Heartbeat(ctx, req)
 	if err != nil {
 		log.Printf("heartbeat error: %v", err)

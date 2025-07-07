@@ -39,7 +39,11 @@ func StartSystem(tb testing.TB) (*client.DFSClient, func()) {
 	if err != nil {
 		tb.Fatalf("failed to listen for metadata: %v", err)
 	}
-	go metaGRPC.Serve(metaLis.Listener)
+	go func() {
+		if err := metaGRPC.Serve(metaLis.Listener); err != nil {
+			tb.Fatalf("failed to serve metadata server: %v", err)
+		}
+	}()
 
 	// Wait for metadata server to be ready
 	waitForPort(metaLis.Addr)
@@ -68,11 +72,15 @@ func StartSystem(tb testing.TB) (*client.DFSClient, func()) {
 
 		// dataserver.NewDataServer expects (dataDir, listenAddr, serverID, metaAddr, heartbeatInterval)
 		serverID := fmt.Sprintf("ds%d", i)
-		heartbeat := 100 * time.Millisecond
+		heartbeat := 5 * time.Second
 		dataSrv := dataserver.NewDataServer(dir, serverID, lis.Addr, metaLis.Addr, heartbeat)
 		dataGRPC := grpc.NewServer()
 		proto.RegisterDataServiceServer(dataGRPC, dataSrv)
-		go dataGRPC.Serve(lis.Listener)
+		go func() {
+			if err := dataGRPC.Serve(lis.Listener); err != nil {
+				tb.Fatalf("failed to serve data server: %v", err)
+			}
+		}()
 		waitForPort(lis.Addr)
 
 		dataSrvs = append(dataSrvs, dataSrv)

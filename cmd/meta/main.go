@@ -13,13 +13,13 @@ import (
 
 type Config struct {
 	Address   string
-	ChunkSize int64
+	ChunkSize uint64
 	Heartbeat int
 }
 
 func parseConfig() *Config {
 	address := flag.String("address", ":50051", "Address to listen on")
-	chunkSize := flag.Int64("chunk-size", 64*1024*1024, "Chunk size in bytes")
+	chunkSize := flag.Uint64("chunk-size", 64*1024*1024, "Chunk size in bytes")
 	heartbeat := flag.Int("heartbeat", 10, "Heartbeat interval in seconds")
 	flag.Parse()
 

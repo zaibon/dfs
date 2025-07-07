@@ -2,15 +2,17 @@ package metadata
 
 import (
 	"context"
-	"fmt"
 	"log/slog"
-	"math/rand"
+	"math/rand/v2"
 	"sync"
 	"time"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"github.com/zaibon/dfs/metadata/chunkmanager"
+	"github.com/zaibon/dfs/metadata/namespace"
+	"github.com/zaibon/dfs/metadata/types"
 	"github.com/zaibon/dfs/proto"
 )
 
@@ -23,18 +25,18 @@ const (
 type MetadataServer struct {
 	proto.UnimplementedMetadataServiceServer
 	mu                sync.Mutex
-	files             map[string][]string        // filename -> ordered chunk IDs (committed)
-	filesInProgress   map[string][]string        // filename -> ordered chunk IDs (in-progress)
-	chunks            map[string][]string        // chunkID -> data server addresses
-	dataServers       map[string]*dataServerInfo // serverID -> info
-	chunkSize         int64
+	ns                *namespace.Tree
+	chunkMgr          *chunkmanager.Manager
+	dataServers       map[chunkmanager.ServerID]*dataServerInfo // serverID -> info
+	chunkSize         uint64
 	heartbeatInterval time.Duration
 	stopCh            chan struct{}
 }
 
 type dataServerInfo struct {
-	addr             string
-	chunkIDs         []string
+	serverID chunkmanager.ServerID
+	addr     string
+	// chunkIDs         []string
 	missedHeartbeats int
 }
 
@@ -42,7 +44,7 @@ type dataServerInfo struct {
 type Option func(*MetadataServer)
 
 // WithChunkSize sets the chunk size for the MetadataServer
-func WithChunkSize(size int64) Option {
+func WithChunkSize(size uint64) Option {
 	return func(ms *MetadataServer) {
 		if size > 0 {
 			ms.chunkSize = size
@@ -63,10 +65,9 @@ func WithHeartbeatInterval(interval time.Duration) Option {
 func NewMetadataServer(opts ...Option) *MetadataServer {
 	ms := &MetadataServer{
 		mu:                sync.Mutex{},
-		files:             make(map[string][]string),
-		filesInProgress:   make(map[string][]string),
-		chunks:            make(map[string][]string),
-		dataServers:       make(map[string]*dataServerInfo),
+		ns:                namespace.NewTree(),
+		chunkMgr:          chunkmanager.NewManager(),
+		dataServers:       make(map[chunkmanager.ServerID]*dataServerInfo),
 		chunkSize:         defaultChunkSize,
 		heartbeatInterval: defaultHeartbeatInterval,
 		stopCh:            make(chan struct{}),
@@ -91,25 +92,48 @@ func (ms *MetadataServer) CreateFile(ctx context.Context, req *proto.CreateFileR
 	ms.mu.Lock()
 	defer ms.mu.Unlock()
 
-	// a client is already writing to this file
-	if _, inProgress := ms.filesInProgress[req.Filename]; inProgress {
-		return nil, status.Errorf(codes.AlreadyExists, "file creation in progress")
+	// Check if file already exists
+	inode, err := ms.ns.CreateFile(req.Filename)
+	if err != nil {
+		// FIXME: check what error can be returned here
+		return nil, status.Errorf(codes.AlreadyExists, "file already exists or parent not a directory: %v", err)
 	}
 
 	chunkSize := ms.chunkSize
 	nChunks := int((req.Size + chunkSize - 1) / chunkSize)
-	chunkIDs := make([]string, nChunks)
+	chunkIDs := make([]types.ChunkID, 0, nChunks)
 
-	resp := &proto.CreateFileResponse{Chunks: make(map[string]*proto.ChunkLocations), ChunkSize: chunkSize}
-
-	for i := 0; i < nChunks; i++ {
-		chunkID := fmt.Sprintf("%s_chunk_%d", req.Filename, i)
-		chunkIDs[i] = chunkID
-		servers := ms.pickDataServers(3)
-		ms.chunks[chunkID] = servers
-		resp.Chunks[chunkID] = &proto.ChunkLocations{ServerAddresses: servers}
+	resp := &proto.CreateFileResponse{
+		ChunkSize: chunkSize,
+		Chunks:    []*proto.Chunk{},
 	}
-	ms.filesInProgress[req.Filename] = chunkIDs
+
+	for range nChunks {
+		chunkID := types.NewChunkID()
+		chunkIDs = append(chunkIDs, chunkID)
+
+		dataServers := ms.pickDataServers(3)
+
+		addrs := make([]string, 0, len(dataServers))
+		for _, s := range dataServers {
+			ms.chunkMgr.RegisterChunks(s.serverID, []types.ChunkID{chunkID})
+			addrs = append(addrs, s.addr)
+		}
+
+		resp.Chunks = append(resp.Chunks, &proto.Chunk{
+			Id: chunkID.String(),
+			Loc: &proto.ChunkLocations{
+				ServerAddresses: addrs,
+			},
+		})
+	}
+
+	// Store chunkIDs in the namespace tree
+	if inode != nil {
+		// TODO: having access to the inode here is a bit awkward, but we need to store chunk IDs
+		// we might want to abstract that with a method instead of a pointer, let's see
+		inode.Chunks = append(inode.Chunks, chunkIDs...)
+	}
 
 	return resp, nil
 }
@@ -118,15 +142,37 @@ func (ms *MetadataServer) GetFile(ctx context.Context, req *proto.GetFileRequest
 	ms.mu.Lock()
 	defer ms.mu.Unlock()
 
-	chunkIDs, ok := ms.files[req.Filename]
-	if !ok {
-		return nil, status.Errorf(codes.NotFound, "file not found")
+	chunks, err := ms.ns.GetFileChunks(req.Filename)
+	if err != nil {
+		return nil, status.Errorf(codes.NotFound, "file not found: %v", err)
+	}
+	if len(chunks) == 0 {
+		return nil, status.Errorf(codes.NotFound, "file not found or no chunks available")
 	}
 
-	resp := &proto.GetFileResponse{Chunks: make(map[string]*proto.ChunkLocations)}
-	for _, chunkID := range chunkIDs {
-		servers := ms.chunks[chunkID]
-		resp.Chunks[chunkID] = &proto.ChunkLocations{ServerAddresses: servers}
+	resp := &proto.GetFileResponse{
+		Chunks: []*proto.Chunk{},
+	}
+	for _, chunkID := range chunks {
+		serverIDs, err := ms.chunkMgr.GetLocations(chunkID)
+		if err != nil {
+			continue
+		}
+
+		addrs := make([]string, 0, len(serverIDs))
+		for _, id := range serverIDs {
+			info, exists := ms.dataServers[id]
+			if !exists {
+				continue // Skip if server not found
+			}
+			addrs = append(addrs, info.addr)
+		}
+		resp.Chunks = append(resp.Chunks, &proto.Chunk{
+			Id: chunkID.String(),
+			Loc: &proto.ChunkLocations{
+				ServerAddresses: addrs,
+			},
+		})
 	}
 
 	return resp, nil
@@ -136,13 +182,9 @@ func (ms *MetadataServer) FinishWrite(ctx context.Context, req *proto.FinishWrit
 	ms.mu.Lock()
 	defer ms.mu.Unlock()
 
-	chunkIDs, ok := ms.filesInProgress[req.Filename]
-	if !ok {
-		return nil, status.Errorf(codes.NotFound, "file not in progress")
+	if err := ms.ns.FinalizeWrite(req.Filename); err != nil {
+		return nil, status.Errorf(codes.NotFound, "file not in progress: %v", err)
 	}
-
-	ms.files[req.Filename] = chunkIDs
-	delete(ms.filesInProgress, req.Filename)
 
 	return &proto.FinishWriteResponse{}, nil
 }
@@ -152,22 +194,47 @@ func (ms *MetadataServer) Heartbeat(ctx context.Context, req *proto.HeartbeatReq
 	ms.mu.Lock()
 	defer ms.mu.Unlock()
 
-	info, exists := ms.dataServers[req.ServerId]
+	serverID := chunkmanager.ServerID(req.ServerId)
+
+	info, exists := ms.dataServers[serverID]
 	if !exists {
 		info = &dataServerInfo{
+			serverID:         chunkmanager.ServerID(req.ServerId),
 			addr:             req.Address,
-			chunkIDs:         req.ChunkIds,
 			missedHeartbeats: 0,
 		}
-		ms.dataServers[req.ServerId] = info
-		slog.Info("New data server registered",
-			"server_id", req.ServerId, "address", req.Address)
+		ms.dataServers[serverID] = info
 
+		// // Register all chunks for this server
+		// ms.chunkMgr.RegisterChunks(serverID, req.ChunkIds)
+
+		slog.Info("New data server registered",
+			"server_id", serverID, "address", req.Address)
 	}
-	info.chunkIDs = req.ChunkIds
+
+	// reset missed heartbeats
 	info.missedHeartbeats = 0
 
 	return &proto.HeartbeatResponse{}, nil
+}
+
+func (ms *MetadataServer) DeleteFile(ctx context.Context, req *proto.DeleteFileRequest) (*proto.DeleteFileResponse, error) {
+	ms.mu.Lock()
+	defer ms.mu.Unlock()
+
+	if err := ms.ns.DeleteFile(req.Filename); err != nil {
+		return nil, status.Errorf(codes.NotFound, "file not found: %v", err)
+	}
+
+	// Remove all chunks from chunk manager
+	chunks, err := ms.ns.GetFileChunks(req.Filename)
+	if err != nil {
+		return nil, status.Errorf(codes.NotFound, "file not found: %v", err)
+	}
+
+	ms.chunkMgr.UnregisterChunks(chunks)
+
+	return &proto.DeleteFileResponse{}, nil
 }
 
 // monitorHeartbeats runs in the background and removes data servers after 3 missed heartbeats
@@ -193,19 +260,21 @@ func (ms *MetadataServer) monitorHeartbeats() {
 	}
 }
 
-func (ms *MetadataServer) pickDataServers(n int) []string {
+func (ms *MetadataServer) pickDataServers(n int) []dataServerInfo {
 	// Collect healthy data server addresses
-	addrs := make([]string, 0, len(ms.dataServers))
+	infos := make([]dataServerInfo, 0, len(ms.dataServers))
 	for _, info := range ms.dataServers {
-		addrs = append(addrs, info.addr)
+		infos = append(infos, *info)
 	}
-	if len(addrs) == 0 {
+	if len(infos) == 0 {
 		return nil
 	}
+
 	// Shuffle for random selection
-	rand.Shuffle(len(addrs), func(i, j int) { addrs[i], addrs[j] = addrs[j], addrs[i] })
-	if n > len(addrs) {
-		n = len(addrs)
+	rand.Shuffle(len(infos), func(i, j int) { infos[i], infos[j] = infos[j], infos[i] })
+	if n > len(infos) {
+		n = len(infos)
 	}
-	return addrs[:n]
+
+	return infos[:n]
 }

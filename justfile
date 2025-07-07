@@ -25,8 +25,12 @@ build-data: generate
 	mkdir -p {{BIN_DIR}}
 	go build -o {{BIN_DIR}}/data-server ./cmd/data
 
+build-client: generate
+	mkdir -p {{BIN_DIR}}
+	go build -o /dev/null ./cmd/client
+
 # Build all binaries
-build: build-meta build-data
+build: build-meta build-data build-client
 
 start:
     pkill tmux || true

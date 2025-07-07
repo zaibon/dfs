@@ -29,7 +29,7 @@ func NewDFSClient(metaAddr string) (*DFSClient, error) {
 func (c *DFSClient) Create(ctx context.Context, path string, data []byte) error {
 	req := &proto.CreateFileRequest{
 		Filename: path,
-		Size:     int64(len(data)),
+		Size:     uint64(len(data)),
 	}
 	resp, err := c.metaConn.CreateFile(ctx, req)
 	if err != nil {
@@ -38,22 +38,23 @@ func (c *DFSClient) Create(ctx context.Context, path string, data []byte) error 
 
 	// Write each chunk to the data servers
 	chunkSize := resp.ChunkSize
-	for chunkID, loc := range resp.Chunks {
-		start := int64(0)
-		fmt.Sscanf(chunkID, path+"_chunk_%d", &start)
-		start = start * chunkSize
+	for i, chunk := range resp.Chunks {
+
+		if len(chunk.Loc.ServerAddresses) == 0 {
+			return fmt.Errorf("no data server for chunk %d", i)
+		}
+
+		start := uint64(i) * chunkSize
 		end := start + chunkSize
-		if end > int64(len(data)) {
-			end = int64(len(data))
+		if end > uint64(len(data)) {
+			end = uint64(len(data))
 		}
 		chunkData := data[start:end]
-		// Write to the first data server in the list
-		if len(loc.ServerAddresses) == 0 {
-			return fmt.Errorf("no data server for chunk %s", chunkID)
-		}
-		addr := loc.ServerAddresses[0]
-		if err := writeChunk(ctx, addr, chunkID, chunkData); err != nil {
-			return fmt.Errorf("writeChunk: %w", err)
+
+		for _, addr := range chunk.Loc.ServerAddresses {
+			if err := writeChunk(ctx, addr, chunk.Id, chunkData); err != nil {
+				return fmt.Errorf("writeChunk: %w", err)
+			}
 		}
 	}
 
@@ -74,28 +75,28 @@ func (c *DFSClient) Read(ctx context.Context, path string) ([]byte, error) {
 
 	// Read all chunks and assemble
 	chunks := make([][]byte, len(resp.Chunks))
-	for chunkID, loc := range resp.Chunks {
-		if len(loc.ServerAddresses) == 0 {
-			return nil, fmt.Errorf("no data server for chunk %s", chunkID)
+	for i, chunk := range resp.Chunks {
+		if len(chunk.Loc.ServerAddresses) == 0 {
+			return nil, fmt.Errorf("no data server for chunk %d", i)
 		}
-		addr := loc.ServerAddresses[0]
-		data, err := readChunk(ctx, addr, chunkID)
+
+		addr := chunk.Loc.ServerAddresses[0]
+		data, err := readChunk(ctx, addr, chunk.Id)
 		if err != nil {
 			return nil, fmt.Errorf("readChunk: %w", err)
 		}
-		var idx int
-		fmt.Sscanf(chunkID, path+"_chunk_%d", &idx)
-		if idx < 0 || idx >= len(chunks) {
-			return nil, fmt.Errorf("invalid chunk index %d", idx)
+
+		if i >= len(chunks) {
+			return nil, fmt.Errorf("invalid chunk index %d", i)
 		}
-		chunks[idx] = data
+		chunks[i] = data
 	}
 	// Concatenate all chunks
 	return joinChunks(chunks), nil
 }
 
 // Helper to write a chunk to a data server
-func writeChunk(ctx context.Context, addr, chunkID string, data []byte) error {
+func writeChunk(ctx context.Context, addr string, chunkID string, data []byte) error {
 	conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		return err
@@ -116,7 +117,7 @@ func writeChunk(ctx context.Context, addr, chunkID string, data []byte) error {
 }
 
 // Helper to read a chunk from a data server
-func readChunk(ctx context.Context, addr, chunkID string) ([]byte, error) {
+func readChunk(ctx context.Context, addr string, chunkID string) ([]byte, error) {
 	conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		return nil, err

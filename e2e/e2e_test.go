@@ -1,8 +1,11 @@
 package e2e
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"testing"
 
@@ -30,13 +33,14 @@ func TestCreateFileAndGetFile(t *testing.T) {
 	read, err := client.Read(ctx, filename)
 	require.NoError(t, err, "GetFile failed")
 
-	assert.Equal(t, data, read, "data mismatch")
+	if !bytes.Equal(data, read) {
+		h1 := sha256.Sum256(data)
+		h2 := sha256.Sum256(read)
+		t.Errorf("data mismatch: expected %s bytes, got %s bytes", hex.EncodeToString(h1[:]), hex.EncodeToString(h2[:]))
+	}
 }
 
 func BenchmarkWriteRead(b *testing.B) {
-	client, cleanup := testutil.StartSystem(b)
-	b.Cleanup(cleanup)
-
 	ctx := context.Background()
 	mib := int64(1024 * 1024) // 1 MiB
 
@@ -48,12 +52,16 @@ func BenchmarkWriteRead(b *testing.B) {
 		64 * mib,  // 64MB
 		128 * mib, // 128MB
 	}
-	for _, size := range sizes {
-		data := make([]byte, size)
-		_, err := rand.Read(data)
-		require.NoError(b, err, "failed to generate random data")
 
+	for _, size := range sizes {
 		b.Run(fmt.Sprintf("%d_mib", size/mib), func(b *testing.B) {
+			client, cleanup := testutil.StartSystem(b)
+			b.Cleanup(cleanup)
+
+			data := make([]byte, size)
+			_, err := rand.Read(data)
+			require.NoError(b, err, "failed to generate random data")
+
 			benchmarkWriteRead(b, client, ctx, data)
 		})
 	}
