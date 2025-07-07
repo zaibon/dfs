@@ -53,21 +53,12 @@ func NewDataServer(storageDir, serverID, address, metaAddr string, heartbeat tim
 }
 
 func (ds *DataServer) WriteChunk(ctx context.Context, req *proto.WriteChunkRequest) (*proto.WriteChunkResponse, error) {
-	ds.mu.Lock()
-	defer ds.mu.Unlock()
-
 	path := filepath.Join(ds.storageDir, req.ChunkId)
-	if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
-		return nil, err
-	}
 
 	return &proto.WriteChunkResponse{}, os.WriteFile(path, req.Data, 0644)
 }
 
 func (ds *DataServer) ReadChunk(ctx context.Context, req *proto.ReadChunkRequest) (*proto.ReadChunkResponse, error) {
-	ds.mu.Lock()
-	defer ds.mu.Unlock()
-
 	path := filepath.Join(ds.storageDir, req.ChunkId)
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -106,7 +97,8 @@ func (ds *DataServer) sendHeartbeat(metaClient proto.MetadataServiceClient) {
 		if !f.IsDir() {
 			chunkID, err := types.ParseChunkID(f.Name())
 			if err != nil {
-				panic(err) //TODO
+				slog.Warn("Found malformed chunk filename, skipping", "filename", f.Name(), "error", err)
+				continue // Skip this file and continue the loop
 			}
 			chunkIDs = append(chunkIDs, chunkID.String())
 		}
