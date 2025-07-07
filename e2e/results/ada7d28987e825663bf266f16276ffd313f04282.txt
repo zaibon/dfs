@@ -1,0 +1,579 @@
+2025/07/07 23:49:41 INFO New data server registered server_id=ds0 address=127.0.0.1:52883
+2025/07/07 23:49:41 INFO New data server registered server_id=ds1 address=127.0.0.1:52885
+2025/07/07 23:49:41 INFO New data server registered server_id=ds2 address=127.0.0.1:52887
+goos: darwin
+goarch: arm64
+pkg: github.com/zaibon/dfs/e2e
+cpu: Apple M1 Pro
+BenchmarkWriteRead/1_mib-8         	2025/07/07 23:49:41 INFO New data server registered server_id=ds0 address=127.0.0.1:52894
+2025/07/07 23:49:41 INFO New data server registered server_id=ds1 address=127.0.0.1:52896
+2025/07/07 23:49:41 INFO New data server registered server_id=ds2 address=127.0.0.1:52898
+2025/07/07 23:49:41 INFO New data server registered server_id=ds0 address=127.0.0.1:52906
+2025/07/07 23:49:41 INFO New data server registered server_id=ds1 address=127.0.0.1:52908
+2025/07/07 23:49:41 INFO New data server registered server_id=ds2 address=127.0.0.1:52910
+     373	   2824517 ns/op
+BenchmarkWriteRead/1_mib-8         	2025/07/07 23:49:42 INFO New data server registered server_id=ds0 address=127.0.0.1:52918
+2025/07/07 23:49:42 INFO New data server registered server_id=ds1 address=127.0.0.1:52920
+2025/07/07 23:49:42 INFO New data server registered server_id=ds2 address=127.0.0.1:52922
+2025/07/07 23:49:42 INFO New data server registered server_id=ds0 address=127.0.0.1:52929
+2025/07/07 23:49:42 INFO New data server registered server_id=ds1 address=127.0.0.1:52931
+2025/07/07 23:49:42 INFO New data server registered server_id=ds2 address=127.0.0.1:52933
+2025/07/07 23:49:43 INFO New data server registered server_id=ds0 address=127.0.0.1:52940
+2025/07/07 23:49:43 INFO New data server registered server_id=ds1 address=127.0.0.1:52942
+2025/07/07 23:49:43 INFO New data server registered server_id=ds2 address=127.0.0.1:52944
+     394	   2853753 ns/op
+BenchmarkWriteRead/1_mib-8         	2025/07/07 23:49:44 INFO New data server registered server_id=ds0 address=127.0.0.1:52951
+2025/07/07 23:49:44 INFO New data server registered server_id=ds1 address=127.0.0.1:52953
+2025/07/07 23:49:44 INFO New data server registered server_id=ds2 address=127.0.0.1:52955
+2025/07/07 23:49:44 INFO New data server registered server_id=ds0 address=127.0.0.1:52962
+2025/07/07 23:49:44 INFO New data server registered server_id=ds1 address=127.0.0.1:52964
+2025/07/07 23:49:44 INFO New data server registered server_id=ds2 address=127.0.0.1:52966
+2025/07/07 23:49:44 INFO New data server registered server_id=ds0 address=127.0.0.1:52973
+2025/07/07 23:49:44 INFO New data server registered server_id=ds1 address=127.0.0.1:52975
+2025/07/07 23:49:44 INFO New data server registered server_id=ds2 address=127.0.0.1:52977
+     435	   2765013 ns/op
+BenchmarkWriteRead/1_mib-8         	2025/07/07 23:49:45 INFO New data server registered server_id=ds0 address=127.0.0.1:52984
+2025/07/07 23:49:45 INFO New data server registered server_id=ds1 address=127.0.0.1:52986
+2025/07/07 23:49:45 INFO New data server registered server_id=ds2 address=127.0.0.1:52988
+2025/07/07 23:49:45 INFO New data server registered server_id=ds0 address=127.0.0.1:52995
+2025/07/07 23:49:45 INFO New data server registered server_id=ds1 address=127.0.0.1:52997
+2025/07/07 23:49:45 INFO New data server registered server_id=ds2 address=127.0.0.1:52999
+2025/07/07 23:49:46 INFO New data server registered server_id=ds0 address=127.0.0.1:53006
+2025/07/07 23:49:46 INFO New data server registered server_id=ds1 address=127.0.0.1:53008
+2025/07/07 23:49:46 INFO New data server registered server_id=ds2 address=127.0.0.1:53010
+     423	   2891653 ns/op
+BenchmarkWriteRead/1_mib-8         	2025/07/07 23:49:47 INFO New data server registered server_id=ds0 address=127.0.0.1:53017
+2025/07/07 23:49:47 INFO New data server registered server_id=ds1 address=127.0.0.1:53019
+2025/07/07 23:49:47 INFO New data server registered server_id=ds2 address=127.0.0.1:53021
+2025/07/07 23:49:47 INFO New data server registered server_id=ds0 address=127.0.0.1:53028
+2025/07/07 23:49:47 INFO New data server registered server_id=ds1 address=127.0.0.1:53030
+2025/07/07 23:49:47 INFO New data server registered server_id=ds2 address=127.0.0.1:53032
+2025/07/07 23:49:47 INFO New data server registered server_id=ds0 address=127.0.0.1:53039
+2025/07/07 23:49:47 INFO New data server registered server_id=ds1 address=127.0.0.1:53041
+2025/07/07 23:49:47 INFO New data server registered server_id=ds2 address=127.0.0.1:53043
+     420	   2871777 ns/op
+BenchmarkWriteRead/1_mib-8         	2025/07/07 23:49:49 INFO New data server registered server_id=ds0 address=127.0.0.1:53052
+2025/07/07 23:49:49 INFO New data server registered server_id=ds1 address=127.0.0.1:53054
+2025/07/07 23:49:49 INFO New data server registered server_id=ds2 address=127.0.0.1:53056
+2025/07/07 23:49:49 INFO New data server registered server_id=ds0 address=127.0.0.1:53063
+2025/07/07 23:49:49 INFO New data server registered server_id=ds1 address=127.0.0.1:53065
+2025/07/07 23:49:49 INFO New data server registered server_id=ds2 address=127.0.0.1:53067
+2025/07/07 23:49:49 INFO New data server registered server_id=ds0 address=127.0.0.1:53074
+2025/07/07 23:49:49 INFO New data server registered server_id=ds1 address=127.0.0.1:53076
+2025/07/07 23:49:49 INFO New data server registered server_id=ds2 address=127.0.0.1:53078
+     380	   3097340 ns/op
+BenchmarkWriteRead/1_mib-8         	2025/07/07 23:49:50 INFO New data server registered server_id=ds0 address=127.0.0.1:53086
+2025/07/07 23:49:50 INFO New data server registered server_id=ds1 address=127.0.0.1:53088
+2025/07/07 23:49:50 INFO New data server registered server_id=ds2 address=127.0.0.1:53090
+2025/07/07 23:49:50 INFO New data server registered server_id=ds0 address=127.0.0.1:53097
+2025/07/07 23:49:50 INFO New data server registered server_id=ds1 address=127.0.0.1:53099
+2025/07/07 23:49:50 INFO New data server registered server_id=ds2 address=127.0.0.1:53101
+2025/07/07 23:49:51 INFO New data server registered server_id=ds0 address=127.0.0.1:53108
+2025/07/07 23:49:51 INFO New data server registered server_id=ds1 address=127.0.0.1:53110
+2025/07/07 23:49:51 INFO New data server registered server_id=ds2 address=127.0.0.1:53112
+     424	   2997457 ns/op
+BenchmarkWriteRead/1_mib-8         	2025/07/07 23:49:52 INFO New data server registered server_id=ds0 address=127.0.0.1:53120
+2025/07/07 23:49:52 INFO New data server registered server_id=ds1 address=127.0.0.1:53122
+2025/07/07 23:49:52 INFO New data server registered server_id=ds2 address=127.0.0.1:53124
+2025/07/07 23:49:52 INFO New data server registered server_id=ds0 address=127.0.0.1:53131
+2025/07/07 23:49:52 INFO New data server registered server_id=ds1 address=127.0.0.1:53133
+2025/07/07 23:49:52 INFO New data server registered server_id=ds2 address=127.0.0.1:53135
+2025/07/07 23:49:53 INFO New data server registered server_id=ds0 address=127.0.0.1:53142
+2025/07/07 23:49:53 INFO New data server registered server_id=ds1 address=127.0.0.1:53144
+2025/07/07 23:49:53 INFO New data server registered server_id=ds2 address=127.0.0.1:53146
+     400	   2990475 ns/op
+BenchmarkWriteRead/1_mib-8         	2025/07/07 23:49:54 INFO New data server registered server_id=ds0 address=127.0.0.1:53153
+2025/07/07 23:49:54 INFO New data server registered server_id=ds1 address=127.0.0.1:53155
+2025/07/07 23:49:54 INFO New data server registered server_id=ds2 address=127.0.0.1:53157
+2025/07/07 23:49:54 INFO New data server registered server_id=ds0 address=127.0.0.1:53164
+2025/07/07 23:49:54 INFO New data server registered server_id=ds1 address=127.0.0.1:53166
+2025/07/07 23:49:54 INFO New data server registered server_id=ds2 address=127.0.0.1:53168
+2025/07/07 23:49:54 INFO New data server registered server_id=ds0 address=127.0.0.1:53175
+2025/07/07 23:49:54 INFO New data server registered server_id=ds1 address=127.0.0.1:53177
+2025/07/07 23:49:54 INFO New data server registered server_id=ds2 address=127.0.0.1:53179
+     402	   2880859 ns/op
+BenchmarkWriteRead/1_mib-8         	2025/07/07 23:49:56 INFO New data server registered server_id=ds0 address=127.0.0.1:53186
+2025/07/07 23:49:56 INFO New data server registered server_id=ds1 address=127.0.0.1:53188
+2025/07/07 23:49:56 INFO New data server registered server_id=ds2 address=127.0.0.1:53190
+2025/07/07 23:49:56 INFO New data server registered server_id=ds0 address=127.0.0.1:53197
+2025/07/07 23:49:56 INFO New data server registered server_id=ds1 address=127.0.0.1:53199
+2025/07/07 23:49:56 INFO New data server registered server_id=ds2 address=127.0.0.1:53201
+2025/07/07 23:49:56 INFO New data server registered server_id=ds0 address=127.0.0.1:53208
+2025/07/07 23:49:56 INFO New data server registered server_id=ds1 address=127.0.0.1:53210
+2025/07/07 23:49:56 INFO New data server registered server_id=ds2 address=127.0.0.1:53212
+     376	   2990519 ns/op
+2025/07/07 23:49:57 INFO New data server registered server_id=ds0 address=127.0.0.1:53219
+2025/07/07 23:49:57 INFO New data server registered server_id=ds1 address=127.0.0.1:53221
+2025/07/07 23:49:57 INFO New data server registered server_id=ds2 address=127.0.0.1:53223
+BenchmarkWriteRead/4_mib-8         	2025/07/07 23:49:57 INFO New data server registered server_id=ds0 address=127.0.0.1:53230
+2025/07/07 23:49:57 INFO New data server registered server_id=ds1 address=127.0.0.1:53232
+2025/07/07 23:49:57 INFO New data server registered server_id=ds2 address=127.0.0.1:53234
+2025/07/07 23:49:58 INFO New data server registered server_id=ds0 address=127.0.0.1:53241
+2025/07/07 23:49:58 INFO New data server registered server_id=ds1 address=127.0.0.1:53243
+2025/07/07 23:49:58 INFO New data server registered server_id=ds2 address=127.0.0.1:53245
+     133	   9955123 ns/op
+BenchmarkWriteRead/4_mib-8         	2025/07/07 23:49:59 INFO New data server registered server_id=ds0 address=127.0.0.1:53252
+2025/07/07 23:49:59 INFO New data server registered server_id=ds1 address=127.0.0.1:53254
+2025/07/07 23:49:59 INFO New data server registered server_id=ds2 address=127.0.0.1:53256
+2025/07/07 23:49:59 INFO New data server registered server_id=ds0 address=127.0.0.1:53263
+2025/07/07 23:49:59 INFO New data server registered server_id=ds1 address=127.0.0.1:53265
+2025/07/07 23:49:59 INFO New data server registered server_id=ds2 address=127.0.0.1:53267
+2025/07/07 23:50:00 INFO New data server registered server_id=ds0 address=127.0.0.1:53274
+2025/07/07 23:50:00 INFO New data server registered server_id=ds1 address=127.0.0.1:53276
+2025/07/07 23:50:00 INFO New data server registered server_id=ds2 address=127.0.0.1:53278
+     130	   9123656 ns/op
+BenchmarkWriteRead/4_mib-8         	2025/07/07 23:50:01 INFO New data server registered server_id=ds0 address=127.0.0.1:53285
+2025/07/07 23:50:01 INFO New data server registered server_id=ds1 address=127.0.0.1:53287
+2025/07/07 23:50:01 INFO New data server registered server_id=ds2 address=127.0.0.1:53289
+2025/07/07 23:50:01 INFO New data server registered server_id=ds0 address=127.0.0.1:53296
+2025/07/07 23:50:01 INFO New data server registered server_id=ds1 address=127.0.0.1:53298
+2025/07/07 23:50:01 INFO New data server registered server_id=ds2 address=127.0.0.1:53300
+2025/07/07 23:50:02 INFO New data server registered server_id=ds0 address=127.0.0.1:53307
+2025/07/07 23:50:02 INFO New data server registered server_id=ds1 address=127.0.0.1:53309
+2025/07/07 23:50:02 INFO New data server registered server_id=ds2 address=127.0.0.1:53311
+     130	   9581387 ns/op
+BenchmarkWriteRead/4_mib-8         	2025/07/07 23:50:03 INFO New data server registered server_id=ds0 address=127.0.0.1:53319
+2025/07/07 23:50:03 INFO New data server registered server_id=ds1 address=127.0.0.1:53321
+2025/07/07 23:50:03 INFO New data server registered server_id=ds2 address=127.0.0.1:53323
+2025/07/07 23:50:03 INFO New data server registered server_id=ds0 address=127.0.0.1:53330
+2025/07/07 23:50:03 INFO New data server registered server_id=ds1 address=127.0.0.1:53332
+2025/07/07 23:50:03 INFO New data server registered server_id=ds2 address=127.0.0.1:53334
+2025/07/07 23:50:04 INFO New data server registered server_id=ds0 address=127.0.0.1:53341
+2025/07/07 23:50:04 INFO New data server registered server_id=ds1 address=127.0.0.1:53343
+2025/07/07 23:50:04 INFO New data server registered server_id=ds2 address=127.0.0.1:53345
+     127	   9387255 ns/op
+BenchmarkWriteRead/4_mib-8         	2025/07/07 23:50:05 INFO New data server registered server_id=ds0 address=127.0.0.1:53358
+2025/07/07 23:50:05 INFO New data server registered server_id=ds1 address=127.0.0.1:53360
+2025/07/07 23:50:05 INFO New data server registered server_id=ds2 address=127.0.0.1:53362
+2025/07/07 23:50:05 INFO New data server registered server_id=ds0 address=127.0.0.1:53369
+2025/07/07 23:50:05 INFO New data server registered server_id=ds1 address=127.0.0.1:53371
+2025/07/07 23:50:05 INFO New data server registered server_id=ds2 address=127.0.0.1:53373
+2025/07/07 23:50:06 INFO New data server registered server_id=ds0 address=127.0.0.1:53380
+2025/07/07 23:50:06 INFO New data server registered server_id=ds1 address=127.0.0.1:53382
+2025/07/07 23:50:06 INFO New data server registered server_id=ds2 address=127.0.0.1:53384
+     127	   9193978 ns/op
+BenchmarkWriteRead/4_mib-8         	2025/07/07 23:50:07 INFO New data server registered server_id=ds0 address=127.0.0.1:53391
+2025/07/07 23:50:07 INFO New data server registered server_id=ds1 address=127.0.0.1:53393
+2025/07/07 23:50:07 INFO New data server registered server_id=ds2 address=127.0.0.1:53395
+2025/07/07 23:50:07 INFO New data server registered server_id=ds0 address=127.0.0.1:53402
+2025/07/07 23:50:07 INFO New data server registered server_id=ds1 address=127.0.0.1:53404
+2025/07/07 23:50:07 INFO New data server registered server_id=ds2 address=127.0.0.1:53406
+2025/07/07 23:50:08 INFO New data server registered server_id=ds0 address=127.0.0.1:53413
+2025/07/07 23:50:08 INFO New data server registered server_id=ds1 address=127.0.0.1:53415
+2025/07/07 23:50:08 INFO New data server registered server_id=ds2 address=127.0.0.1:53417
+     123	   9576826 ns/op
+BenchmarkWriteRead/4_mib-8         	2025/07/07 23:50:09 INFO New data server registered server_id=ds0 address=127.0.0.1:53424
+2025/07/07 23:50:09 INFO New data server registered server_id=ds1 address=127.0.0.1:53426
+2025/07/07 23:50:09 INFO New data server registered server_id=ds2 address=127.0.0.1:53428
+2025/07/07 23:50:09 INFO New data server registered server_id=ds0 address=127.0.0.1:53435
+2025/07/07 23:50:09 INFO New data server registered server_id=ds1 address=127.0.0.1:53437
+2025/07/07 23:50:09 INFO New data server registered server_id=ds2 address=127.0.0.1:53439
+2025/07/07 23:50:10 INFO New data server registered server_id=ds0 address=127.0.0.1:53446
+2025/07/07 23:50:10 INFO New data server registered server_id=ds1 address=127.0.0.1:53448
+2025/07/07 23:50:10 INFO New data server registered server_id=ds2 address=127.0.0.1:53450
+     128	  10228507 ns/op
+BenchmarkWriteRead/4_mib-8         	2025/07/07 23:50:11 INFO New data server registered server_id=ds0 address=127.0.0.1:53459
+2025/07/07 23:50:11 INFO New data server registered server_id=ds1 address=127.0.0.1:53461
+2025/07/07 23:50:11 INFO New data server registered server_id=ds2 address=127.0.0.1:53463
+2025/07/07 23:50:11 INFO New data server registered server_id=ds0 address=127.0.0.1:53470
+2025/07/07 23:50:11 INFO New data server registered server_id=ds1 address=127.0.0.1:53472
+2025/07/07 23:50:11 INFO New data server registered server_id=ds2 address=127.0.0.1:53474
+2025/07/07 23:50:12 INFO New data server registered server_id=ds0 address=127.0.0.1:53481
+2025/07/07 23:50:12 INFO New data server registered server_id=ds1 address=127.0.0.1:53483
+2025/07/07 23:50:12 INFO New data server registered server_id=ds2 address=127.0.0.1:53485
+     123	   9143203 ns/op
+BenchmarkWriteRead/4_mib-8         	2025/07/07 23:50:13 INFO New data server registered server_id=ds0 address=127.0.0.1:53492
+2025/07/07 23:50:13 INFO New data server registered server_id=ds1 address=127.0.0.1:53494
+2025/07/07 23:50:13 INFO New data server registered server_id=ds2 address=127.0.0.1:53496
+2025/07/07 23:50:13 INFO New data server registered server_id=ds0 address=127.0.0.1:53503
+2025/07/07 23:50:13 INFO New data server registered server_id=ds1 address=127.0.0.1:53505
+2025/07/07 23:50:13 INFO New data server registered server_id=ds2 address=127.0.0.1:53507
+2025/07/07 23:50:14 INFO New data server registered server_id=ds0 address=127.0.0.1:53514
+2025/07/07 23:50:14 INFO New data server registered server_id=ds1 address=127.0.0.1:53516
+2025/07/07 23:50:14 INFO New data server registered server_id=ds2 address=127.0.0.1:53518
+     123	   9129185 ns/op
+BenchmarkWriteRead/4_mib-8         	2025/07/07 23:50:15 INFO New data server registered server_id=ds0 address=127.0.0.1:53525
+2025/07/07 23:50:15 INFO New data server registered server_id=ds1 address=127.0.0.1:53527
+2025/07/07 23:50:15 INFO New data server registered server_id=ds2 address=127.0.0.1:53529
+2025/07/07 23:50:15 INFO New data server registered server_id=ds0 address=127.0.0.1:53536
+2025/07/07 23:50:15 INFO New data server registered server_id=ds1 address=127.0.0.1:53538
+2025/07/07 23:50:15 INFO New data server registered server_id=ds2 address=127.0.0.1:53540
+2025/07/07 23:50:15 INFO New data server registered server_id=ds0 address=127.0.0.1:53547
+2025/07/07 23:50:15 INFO New data server registered server_id=ds1 address=127.0.0.1:53549
+2025/07/07 23:50:15 INFO New data server registered server_id=ds2 address=127.0.0.1:53551
+     126	   9389044 ns/op
+2025/07/07 23:50:17 INFO New data server registered server_id=ds0 address=127.0.0.1:53558
+2025/07/07 23:50:17 INFO New data server registered server_id=ds1 address=127.0.0.1:53560
+2025/07/07 23:50:17 INFO New data server registered server_id=ds2 address=127.0.0.1:53562
+BenchmarkWriteRead/16_mib-8        	2025/07/07 23:50:17 INFO New data server registered server_id=ds0 address=127.0.0.1:53569
+2025/07/07 23:50:17 INFO New data server registered server_id=ds1 address=127.0.0.1:53571
+2025/07/07 23:50:17 INFO New data server registered server_id=ds2 address=127.0.0.1:53573
+2025/07/07 23:50:17 INFO New data server registered server_id=ds0 address=127.0.0.1:53580
+2025/07/07 23:50:17 INFO New data server registered server_id=ds1 address=127.0.0.1:53582
+2025/07/07 23:50:17 INFO New data server registered server_id=ds2 address=127.0.0.1:53584
+      42	  28493042 ns/op
+BenchmarkWriteRead/16_mib-8        	2025/07/07 23:50:19 INFO New data server registered server_id=ds0 address=127.0.0.1:53591
+2025/07/07 23:50:19 INFO New data server registered server_id=ds1 address=127.0.0.1:53593
+2025/07/07 23:50:19 INFO New data server registered server_id=ds2 address=127.0.0.1:53595
+2025/07/07 23:50:19 INFO New data server registered server_id=ds0 address=127.0.0.1:53602
+2025/07/07 23:50:19 INFO New data server registered server_id=ds1 address=127.0.0.1:53604
+2025/07/07 23:50:19 INFO New data server registered server_id=ds2 address=127.0.0.1:53606
+2025/07/07 23:50:20 INFO New data server registered server_id=ds0 address=127.0.0.1:53613
+2025/07/07 23:50:20 INFO New data server registered server_id=ds1 address=127.0.0.1:53615
+2025/07/07 23:50:20 INFO New data server registered server_id=ds2 address=127.0.0.1:53617
+      42	  30560884 ns/op
+BenchmarkWriteRead/16_mib-8        	2025/07/07 23:50:21 INFO New data server registered server_id=ds0 address=127.0.0.1:53629
+2025/07/07 23:50:21 INFO New data server registered server_id=ds1 address=127.0.0.1:53631
+2025/07/07 23:50:21 INFO New data server registered server_id=ds2 address=127.0.0.1:53633
+2025/07/07 23:50:21 INFO New data server registered server_id=ds0 address=127.0.0.1:53640
+2025/07/07 23:50:21 INFO New data server registered server_id=ds1 address=127.0.0.1:53642
+2025/07/07 23:50:21 INFO New data server registered server_id=ds2 address=127.0.0.1:53644
+2025/07/07 23:50:22 INFO New data server registered server_id=ds0 address=127.0.0.1:53654
+2025/07/07 23:50:22 INFO New data server registered server_id=ds1 address=127.0.0.1:53656
+2025/07/07 23:50:22 INFO New data server registered server_id=ds2 address=127.0.0.1:53658
+      42	  28522353 ns/op
+BenchmarkWriteRead/16_mib-8        	2025/07/07 23:50:24 INFO New data server registered server_id=ds0 address=127.0.0.1:53665
+2025/07/07 23:50:24 INFO New data server registered server_id=ds1 address=127.0.0.1:53667
+2025/07/07 23:50:24 INFO New data server registered server_id=ds2 address=127.0.0.1:53669
+2025/07/07 23:50:24 INFO New data server registered server_id=ds0 address=127.0.0.1:53676
+2025/07/07 23:50:24 INFO New data server registered server_id=ds1 address=127.0.0.1:53678
+2025/07/07 23:50:24 INFO New data server registered server_id=ds2 address=127.0.0.1:53680
+2025/07/07 23:50:25 INFO New data server registered server_id=ds0 address=127.0.0.1:53687
+2025/07/07 23:50:25 INFO New data server registered server_id=ds1 address=127.0.0.1:53689
+2025/07/07 23:50:25 INFO New data server registered server_id=ds2 address=127.0.0.1:53691
+      42	  29257804 ns/op
+BenchmarkWriteRead/16_mib-8        	2025/07/07 23:50:26 INFO New data server registered server_id=ds0 address=127.0.0.1:53698
+2025/07/07 23:50:26 INFO New data server registered server_id=ds1 address=127.0.0.1:53700
+2025/07/07 23:50:26 INFO New data server registered server_id=ds2 address=127.0.0.1:53702
+2025/07/07 23:50:26 INFO New data server registered server_id=ds0 address=127.0.0.1:53709
+2025/07/07 23:50:26 INFO New data server registered server_id=ds1 address=127.0.0.1:53711
+2025/07/07 23:50:26 INFO New data server registered server_id=ds2 address=127.0.0.1:53713
+2025/07/07 23:50:27 INFO New data server registered server_id=ds0 address=127.0.0.1:53720
+2025/07/07 23:50:27 INFO New data server registered server_id=ds1 address=127.0.0.1:53722
+2025/07/07 23:50:27 INFO New data server registered server_id=ds2 address=127.0.0.1:53724
+      42	  29879314 ns/op
+BenchmarkWriteRead/16_mib-8        	2025/07/07 23:50:29 INFO New data server registered server_id=ds0 address=127.0.0.1:53731
+2025/07/07 23:50:29 INFO New data server registered server_id=ds1 address=127.0.0.1:53733
+2025/07/07 23:50:29 INFO New data server registered server_id=ds2 address=127.0.0.1:53735
+2025/07/07 23:50:29 INFO New data server registered server_id=ds0 address=127.0.0.1:53742
+2025/07/07 23:50:29 INFO New data server registered server_id=ds1 address=127.0.0.1:53744
+2025/07/07 23:50:29 INFO New data server registered server_id=ds2 address=127.0.0.1:53746
+2025/07/07 23:50:30 INFO New data server registered server_id=ds0 address=127.0.0.1:53753
+2025/07/07 23:50:30 INFO New data server registered server_id=ds1 address=127.0.0.1:53755
+2025/07/07 23:50:30 INFO New data server registered server_id=ds2 address=127.0.0.1:53757
+      42	  28279250 ns/op
+BenchmarkWriteRead/16_mib-8        	2025/07/07 23:50:31 INFO New data server registered server_id=ds0 address=127.0.0.1:53764
+2025/07/07 23:50:31 INFO New data server registered server_id=ds1 address=127.0.0.1:53766
+2025/07/07 23:50:31 INFO New data server registered server_id=ds2 address=127.0.0.1:53768
+2025/07/07 23:50:31 INFO New data server registered server_id=ds0 address=127.0.0.1:53775
+2025/07/07 23:50:31 INFO New data server registered server_id=ds1 address=127.0.0.1:53777
+2025/07/07 23:50:31 INFO New data server registered server_id=ds2 address=127.0.0.1:53779
+2025/07/07 23:50:32 INFO New data server registered server_id=ds0 address=127.0.0.1:53786
+2025/07/07 23:50:32 INFO New data server registered server_id=ds1 address=127.0.0.1:53788
+2025/07/07 23:50:32 INFO New data server registered server_id=ds2 address=127.0.0.1:53790
+      42	  29558227 ns/op
+BenchmarkWriteRead/16_mib-8        	2025/07/07 23:50:33 INFO New data server registered server_id=ds0 address=127.0.0.1:53798
+2025/07/07 23:50:33 INFO New data server registered server_id=ds1 address=127.0.0.1:53800
+2025/07/07 23:50:33 INFO New data server registered server_id=ds2 address=127.0.0.1:53802
+2025/07/07 23:50:33 INFO New data server registered server_id=ds0 address=127.0.0.1:53809
+2025/07/07 23:50:33 INFO New data server registered server_id=ds1 address=127.0.0.1:53811
+2025/07/07 23:50:33 INFO New data server registered server_id=ds2 address=127.0.0.1:53813
+2025/07/07 23:50:34 INFO New data server registered server_id=ds0 address=127.0.0.1:53820
+2025/07/07 23:50:34 INFO New data server registered server_id=ds1 address=127.0.0.1:53822
+2025/07/07 23:50:34 INFO New data server registered server_id=ds2 address=127.0.0.1:53824
+      43	  28714492 ns/op
+BenchmarkWriteRead/16_mib-8        	2025/07/07 23:50:36 INFO New data server registered server_id=ds0 address=127.0.0.1:53837
+2025/07/07 23:50:36 INFO New data server registered server_id=ds1 address=127.0.0.1:53839
+2025/07/07 23:50:36 INFO New data server registered server_id=ds2 address=127.0.0.1:53841
+2025/07/07 23:50:36 INFO New data server registered server_id=ds0 address=127.0.0.1:53848
+2025/07/07 23:50:36 INFO New data server registered server_id=ds1 address=127.0.0.1:53850
+2025/07/07 23:50:36 INFO New data server registered server_id=ds2 address=127.0.0.1:53852
+2025/07/07 23:50:37 INFO New data server registered server_id=ds0 address=127.0.0.1:53859
+2025/07/07 23:50:37 INFO New data server registered server_id=ds1 address=127.0.0.1:53861
+2025/07/07 23:50:37 INFO New data server registered server_id=ds2 address=127.0.0.1:53863
+      42	  30601972 ns/op
+BenchmarkWriteRead/16_mib-8        	2025/07/07 23:50:38 INFO New data server registered server_id=ds0 address=127.0.0.1:53870
+2025/07/07 23:50:38 INFO New data server registered server_id=ds1 address=127.0.0.1:53872
+2025/07/07 23:50:38 INFO New data server registered server_id=ds2 address=127.0.0.1:53874
+2025/07/07 23:50:38 INFO New data server registered server_id=ds0 address=127.0.0.1:53881
+2025/07/07 23:50:38 INFO New data server registered server_id=ds1 address=127.0.0.1:53883
+2025/07/07 23:50:38 INFO New data server registered server_id=ds2 address=127.0.0.1:53885
+      36	  28191416 ns/op
+2025/07/07 23:50:39 INFO New data server registered server_id=ds0 address=127.0.0.1:53892
+2025/07/07 23:50:39 INFO New data server registered server_id=ds1 address=127.0.0.1:53894
+2025/07/07 23:50:39 INFO New data server registered server_id=ds2 address=127.0.0.1:53896
+BenchmarkWriteRead/32_mib-8        	2025/07/07 23:50:39 INFO New data server registered server_id=ds0 address=127.0.0.1:53903
+2025/07/07 23:50:39 INFO New data server registered server_id=ds1 address=127.0.0.1:53905
+2025/07/07 23:50:39 INFO New data server registered server_id=ds2 address=127.0.0.1:53907
+      18	  60018257 ns/op
+BenchmarkWriteRead/32_mib-8        	2025/07/07 23:50:41 INFO New data server registered server_id=ds0 address=127.0.0.1:53914
+2025/07/07 23:50:41 INFO New data server registered server_id=ds1 address=127.0.0.1:53916
+2025/07/07 23:50:41 INFO New data server registered server_id=ds2 address=127.0.0.1:53918
+2025/07/07 23:50:41 INFO New data server registered server_id=ds0 address=127.0.0.1:53925
+2025/07/07 23:50:41 INFO New data server registered server_id=ds1 address=127.0.0.1:53927
+2025/07/07 23:50:41 INFO New data server registered server_id=ds2 address=127.0.0.1:53929
+      19	  53748629 ns/op
+BenchmarkWriteRead/32_mib-8        	2025/07/07 23:50:42 INFO New data server registered server_id=ds0 address=127.0.0.1:53936
+2025/07/07 23:50:42 INFO New data server registered server_id=ds1 address=127.0.0.1:53938
+2025/07/07 23:50:42 INFO New data server registered server_id=ds2 address=127.0.0.1:53940
+2025/07/07 23:50:42 INFO New data server registered server_id=ds0 address=127.0.0.1:53947
+2025/07/07 23:50:42 INFO New data server registered server_id=ds1 address=127.0.0.1:53949
+2025/07/07 23:50:42 INFO New data server registered server_id=ds2 address=127.0.0.1:53951
+2025/07/07 23:50:43 INFO New data server registered server_id=ds0 address=127.0.0.1:53958
+2025/07/07 23:50:43 INFO New data server registered server_id=ds1 address=127.0.0.1:53960
+2025/07/07 23:50:43 INFO New data server registered server_id=ds2 address=127.0.0.1:53962
+      21	  52353958 ns/op
+BenchmarkWriteRead/32_mib-8        	2025/07/07 23:50:44 INFO New data server registered server_id=ds0 address=127.0.0.1:53969
+2025/07/07 23:50:44 INFO New data server registered server_id=ds1 address=127.0.0.1:53971
+2025/07/07 23:50:44 INFO New data server registered server_id=ds2 address=127.0.0.1:53973
+2025/07/07 23:50:44 INFO New data server registered server_id=ds0 address=127.0.0.1:53980
+2025/07/07 23:50:44 INFO New data server registered server_id=ds1 address=127.0.0.1:53982
+2025/07/07 23:50:44 INFO New data server registered server_id=ds2 address=127.0.0.1:53984
+      19	  52945875 ns/op
+BenchmarkWriteRead/32_mib-8        	2025/07/07 23:50:45 INFO New data server registered server_id=ds0 address=127.0.0.1:53991
+2025/07/07 23:50:45 INFO New data server registered server_id=ds1 address=127.0.0.1:53993
+2025/07/07 23:50:45 INFO New data server registered server_id=ds2 address=127.0.0.1:53995
+2025/07/07 23:50:46 INFO New data server registered server_id=ds0 address=127.0.0.1:54002
+2025/07/07 23:50:46 INFO New data server registered server_id=ds1 address=127.0.0.1:54004
+2025/07/07 23:50:46 INFO New data server registered server_id=ds2 address=127.0.0.1:54006
+      19	  58943623 ns/op
+BenchmarkWriteRead/32_mib-8        	2025/07/07 23:50:47 INFO New data server registered server_id=ds0 address=127.0.0.1:54013
+2025/07/07 23:50:47 INFO New data server registered server_id=ds1 address=127.0.0.1:54015
+2025/07/07 23:50:47 INFO New data server registered server_id=ds2 address=127.0.0.1:54017
+2025/07/07 23:50:47 INFO New data server registered server_id=ds0 address=127.0.0.1:54024
+2025/07/07 23:50:47 INFO New data server registered server_id=ds1 address=127.0.0.1:54026
+2025/07/07 23:50:47 INFO New data server registered server_id=ds2 address=127.0.0.1:54028
+2025/07/07 23:50:48 INFO New data server registered server_id=ds0 address=127.0.0.1:54035
+2025/07/07 23:50:48 INFO New data server registered server_id=ds1 address=127.0.0.1:54037
+2025/07/07 23:50:48 INFO New data server registered server_id=ds2 address=127.0.0.1:54039
+      21	  52834885 ns/op
+BenchmarkWriteRead/32_mib-8        	2025/07/07 23:50:49 INFO New data server registered server_id=ds0 address=127.0.0.1:54046
+2025/07/07 23:50:49 INFO New data server registered server_id=ds1 address=127.0.0.1:54048
+2025/07/07 23:50:49 INFO New data server registered server_id=ds2 address=127.0.0.1:54050
+2025/07/07 23:50:49 INFO New data server registered server_id=ds0 address=127.0.0.1:54057
+2025/07/07 23:50:49 INFO New data server registered server_id=ds1 address=127.0.0.1:54059
+2025/07/07 23:50:49 INFO New data server registered server_id=ds2 address=127.0.0.1:54061
+2025/07/07 23:50:50 INFO New data server registered server_id=ds0 address=127.0.0.1:54068
+2025/07/07 23:50:50 INFO New data server registered server_id=ds1 address=127.0.0.1:54070
+2025/07/07 23:50:50 INFO New data server registered server_id=ds2 address=127.0.0.1:54072
+      21	  52939333 ns/op
+BenchmarkWriteRead/32_mib-8        	2025/07/07 23:50:52 INFO New data server registered server_id=ds0 address=127.0.0.1:54079
+2025/07/07 23:50:52 INFO New data server registered server_id=ds1 address=127.0.0.1:54081
+2025/07/07 23:50:52 INFO New data server registered server_id=ds2 address=127.0.0.1:54083
+2025/07/07 23:50:52 INFO New data server registered server_id=ds0 address=127.0.0.1:54090
+2025/07/07 23:50:52 INFO New data server registered server_id=ds1 address=127.0.0.1:54092
+2025/07/07 23:50:52 INFO New data server registered server_id=ds2 address=127.0.0.1:54094
+2025/07/07 23:50:53 INFO New data server registered server_id=ds0 address=127.0.0.1:54101
+2025/07/07 23:50:53 INFO New data server registered server_id=ds1 address=127.0.0.1:54103
+2025/07/07 23:50:53 INFO New data server registered server_id=ds2 address=127.0.0.1:54105
+      21	  57389014 ns/op
+BenchmarkWriteRead/32_mib-8        	2025/07/07 23:50:54 INFO New data server registered server_id=ds0 address=127.0.0.1:54112
+2025/07/07 23:50:54 INFO New data server registered server_id=ds1 address=127.0.0.1:54114
+2025/07/07 23:50:54 INFO New data server registered server_id=ds2 address=127.0.0.1:54116
+2025/07/07 23:50:54 INFO New data server registered server_id=ds0 address=127.0.0.1:54123
+2025/07/07 23:50:54 INFO New data server registered server_id=ds1 address=127.0.0.1:54125
+2025/07/07 23:50:54 INFO New data server registered server_id=ds2 address=127.0.0.1:54127
+2025/07/07 23:50:55 INFO New data server registered server_id=ds0 address=127.0.0.1:54134
+2025/07/07 23:50:55 INFO New data server registered server_id=ds1 address=127.0.0.1:54136
+2025/07/07 23:50:55 INFO New data server registered server_id=ds2 address=127.0.0.1:54138
+      21	  52936966 ns/op
+BenchmarkWriteRead/32_mib-8        	2025/07/07 23:50:56 INFO New data server registered server_id=ds0 address=127.0.0.1:54145
+2025/07/07 23:50:56 INFO New data server registered server_id=ds1 address=127.0.0.1:54147
+2025/07/07 23:50:56 INFO New data server registered server_id=ds2 address=127.0.0.1:54149
+2025/07/07 23:50:57 INFO New data server registered server_id=ds0 address=127.0.0.1:54156
+2025/07/07 23:50:57 INFO New data server registered server_id=ds1 address=127.0.0.1:54158
+2025/07/07 23:50:57 INFO New data server registered server_id=ds2 address=127.0.0.1:54160
+      19	  53858963 ns/op
+2025/07/07 23:50:58 INFO New data server registered server_id=ds0 address=127.0.0.1:54167
+2025/07/07 23:50:58 INFO New data server registered server_id=ds1 address=127.0.0.1:54169
+2025/07/07 23:50:58 INFO New data server registered server_id=ds2 address=127.0.0.1:54171
+BenchmarkWriteRead/64_mib-8        	2025/07/07 23:50:58 INFO New data server registered server_id=ds0 address=127.0.0.1:54178
+2025/07/07 23:50:58 INFO New data server registered server_id=ds1 address=127.0.0.1:54180
+2025/07/07 23:50:58 INFO New data server registered server_id=ds2 address=127.0.0.1:54182
+2025/07/07 23:50:59 INFO New data server registered server_id=ds0 address=127.0.0.1:54189
+2025/07/07 23:50:59 INFO New data server registered server_id=ds1 address=127.0.0.1:54191
+2025/07/07 23:50:59 INFO New data server registered server_id=ds2 address=127.0.0.1:54193
+      10	 106224942 ns/op
+BenchmarkWriteRead/64_mib-8        	2025/07/07 23:51:00 INFO New data server registered server_id=ds0 address=127.0.0.1:54200
+2025/07/07 23:51:00 INFO New data server registered server_id=ds1 address=127.0.0.1:54202
+2025/07/07 23:51:00 INFO New data server registered server_id=ds2 address=127.0.0.1:54204
+2025/07/07 23:51:00 INFO New data server registered server_id=ds0 address=127.0.0.1:54211
+2025/07/07 23:51:00 INFO New data server registered server_id=ds1 address=127.0.0.1:54213
+2025/07/07 23:51:00 INFO New data server registered server_id=ds2 address=127.0.0.1:54215
+2025/07/07 23:51:01 INFO New data server registered server_id=ds0 address=127.0.0.1:54222
+2025/07/07 23:51:01 INFO New data server registered server_id=ds1 address=127.0.0.1:54224
+2025/07/07 23:51:01 INFO New data server registered server_id=ds2 address=127.0.0.1:54226
+      10	 104554658 ns/op
+BenchmarkWriteRead/64_mib-8        	2025/07/07 23:51:02 INFO New data server registered server_id=ds0 address=127.0.0.1:54233
+2025/07/07 23:51:02 INFO New data server registered server_id=ds1 address=127.0.0.1:54235
+2025/07/07 23:51:02 INFO New data server registered server_id=ds2 address=127.0.0.1:54237
+2025/07/07 23:51:03 INFO New data server registered server_id=ds0 address=127.0.0.1:54245
+2025/07/07 23:51:03 INFO New data server registered server_id=ds1 address=127.0.0.1:54247
+2025/07/07 23:51:03 INFO New data server registered server_id=ds2 address=127.0.0.1:54249
+2025/07/07 23:51:04 INFO New data server registered server_id=ds0 address=127.0.0.1:54256
+2025/07/07 23:51:04 INFO New data server registered server_id=ds1 address=127.0.0.1:54258
+2025/07/07 23:51:04 INFO New data server registered server_id=ds2 address=127.0.0.1:54260
+      10	 104580983 ns/op
+BenchmarkWriteRead/64_mib-8        	2025/07/07 23:51:05 INFO New data server registered server_id=ds0 address=127.0.0.1:54273
+2025/07/07 23:51:05 INFO New data server registered server_id=ds1 address=127.0.0.1:54275
+2025/07/07 23:51:05 INFO New data server registered server_id=ds2 address=127.0.0.1:54277
+2025/07/07 23:51:05 INFO New data server registered server_id=ds0 address=127.0.0.1:54284
+2025/07/07 23:51:05 INFO New data server registered server_id=ds1 address=127.0.0.1:54286
+2025/07/07 23:51:05 INFO New data server registered server_id=ds2 address=127.0.0.1:54288
+       9	 121354681 ns/op
+BenchmarkWriteRead/64_mib-8        	2025/07/07 23:51:06 INFO New data server registered server_id=ds0 address=127.0.0.1:54295
+2025/07/07 23:51:06 INFO New data server registered server_id=ds1 address=127.0.0.1:54297
+2025/07/07 23:51:06 INFO New data server registered server_id=ds2 address=127.0.0.1:54299
+2025/07/07 23:51:06 INFO New data server registered server_id=ds0 address=127.0.0.1:54306
+2025/07/07 23:51:06 INFO New data server registered server_id=ds1 address=127.0.0.1:54308
+2025/07/07 23:51:06 INFO New data server registered server_id=ds2 address=127.0.0.1:54310
+       9	 123255009 ns/op
+BenchmarkWriteRead/64_mib-8        	2025/07/07 23:51:08 INFO New data server registered server_id=ds0 address=127.0.0.1:54317
+2025/07/07 23:51:08 INFO New data server registered server_id=ds1 address=127.0.0.1:54319
+2025/07/07 23:51:08 INFO New data server registered server_id=ds2 address=127.0.0.1:54321
+2025/07/07 23:51:08 INFO New data server registered server_id=ds0 address=127.0.0.1:54328
+2025/07/07 23:51:08 INFO New data server registered server_id=ds1 address=127.0.0.1:54330
+2025/07/07 23:51:08 INFO New data server registered server_id=ds2 address=127.0.0.1:54332
+      10	 106325917 ns/op
+BenchmarkWriteRead/64_mib-8        	2025/07/07 23:51:09 INFO New data server registered server_id=ds0 address=127.0.0.1:54339
+2025/07/07 23:51:09 INFO New data server registered server_id=ds1 address=127.0.0.1:54341
+2025/07/07 23:51:09 INFO New data server registered server_id=ds2 address=127.0.0.1:54343
+2025/07/07 23:51:09 INFO New data server registered server_id=ds0 address=127.0.0.1:54350
+2025/07/07 23:51:09 INFO New data server registered server_id=ds1 address=127.0.0.1:54352
+2025/07/07 23:51:09 INFO New data server registered server_id=ds2 address=127.0.0.1:54354
+2025/07/07 23:51:10 INFO New data server registered server_id=ds0 address=127.0.0.1:54361
+2025/07/07 23:51:10 INFO New data server registered server_id=ds1 address=127.0.0.1:54363
+2025/07/07 23:51:10 INFO New data server registered server_id=ds2 address=127.0.0.1:54365
+      10	 114330692 ns/op
+BenchmarkWriteRead/64_mib-8        	2025/07/07 23:51:11 INFO New data server registered server_id=ds0 address=127.0.0.1:54372
+2025/07/07 23:51:11 INFO New data server registered server_id=ds1 address=127.0.0.1:54374
+2025/07/07 23:51:11 INFO New data server registered server_id=ds2 address=127.0.0.1:54376
+2025/07/07 23:51:12 INFO New data server registered server_id=ds0 address=127.0.0.1:54383
+2025/07/07 23:51:12 INFO New data server registered server_id=ds1 address=127.0.0.1:54385
+2025/07/07 23:51:12 INFO New data server registered server_id=ds2 address=127.0.0.1:54387
+2025/07/07 23:51:13 INFO New data server registered server_id=ds0 address=127.0.0.1:54394
+2025/07/07 23:51:13 INFO New data server registered server_id=ds1 address=127.0.0.1:54396
+2025/07/07 23:51:13 INFO New data server registered server_id=ds2 address=127.0.0.1:54398
+      10	 111242092 ns/op
+BenchmarkWriteRead/64_mib-8        	2025/07/07 23:51:14 INFO New data server registered server_id=ds0 address=127.0.0.1:54405
+2025/07/07 23:51:14 INFO New data server registered server_id=ds1 address=127.0.0.1:54407
+2025/07/07 23:51:14 INFO New data server registered server_id=ds2 address=127.0.0.1:54409
+2025/07/07 23:51:14 INFO New data server registered server_id=ds0 address=127.0.0.1:54416
+2025/07/07 23:51:14 INFO New data server registered server_id=ds1 address=127.0.0.1:54418
+2025/07/07 23:51:14 INFO New data server registered server_id=ds2 address=127.0.0.1:54420
+2025/07/07 23:51:15 INFO New data server registered server_id=ds0 address=127.0.0.1:54427
+2025/07/07 23:51:15 INFO New data server registered server_id=ds1 address=127.0.0.1:54429
+2025/07/07 23:51:15 INFO New data server registered server_id=ds2 address=127.0.0.1:54431
+      10	 104747967 ns/op
+BenchmarkWriteRead/64_mib-8        	2025/07/07 23:51:16 INFO New data server registered server_id=ds0 address=127.0.0.1:54438
+2025/07/07 23:51:16 INFO New data server registered server_id=ds1 address=127.0.0.1:54440
+2025/07/07 23:51:16 INFO New data server registered server_id=ds2 address=127.0.0.1:54442
+2025/07/07 23:51:17 INFO New data server registered server_id=ds0 address=127.0.0.1:54449
+2025/07/07 23:51:17 INFO New data server registered server_id=ds1 address=127.0.0.1:54451
+2025/07/07 23:51:17 INFO New data server registered server_id=ds2 address=127.0.0.1:54453
+2025/07/07 23:51:18 INFO New data server registered server_id=ds0 address=127.0.0.1:54460
+2025/07/07 23:51:18 INFO New data server registered server_id=ds1 address=127.0.0.1:54462
+2025/07/07 23:51:18 INFO New data server registered server_id=ds2 address=127.0.0.1:54464
+      10	 102511442 ns/op
+2025/07/07 23:51:19 INFO New data server registered server_id=ds0 address=127.0.0.1:54476
+2025/07/07 23:51:19 INFO New data server registered server_id=ds1 address=127.0.0.1:54478
+2025/07/07 23:51:19 INFO New data server registered server_id=ds2 address=127.0.0.1:54480
+BenchmarkWriteRead/128_mib-8       	2025/07/07 23:51:19 INFO New data server registered server_id=ds0 address=127.0.0.1:54487
+2025/07/07 23:51:19 INFO New data server registered server_id=ds1 address=127.0.0.1:54489
+2025/07/07 23:51:19 INFO New data server registered server_id=ds2 address=127.0.0.1:54491
+2025/07/07 23:51:20 INFO New data server registered server_id=ds0 address=127.0.0.1:54498
+2025/07/07 23:51:20 INFO New data server registered server_id=ds1 address=127.0.0.1:54500
+2025/07/07 23:51:20 INFO New data server registered server_id=ds2 address=127.0.0.1:54502
+       5	 207060958 ns/op
+BenchmarkWriteRead/128_mib-8       	2025/07/07 23:51:21 INFO New data server registered server_id=ds0 address=127.0.0.1:54509
+2025/07/07 23:51:21 INFO New data server registered server_id=ds1 address=127.0.0.1:54511
+2025/07/07 23:51:21 INFO New data server registered server_id=ds2 address=127.0.0.1:54513
+2025/07/07 23:51:21 INFO New data server registered server_id=ds0 address=127.0.0.1:54520
+2025/07/07 23:51:22 INFO New data server registered server_id=ds1 address=127.0.0.1:54522
+2025/07/07 23:51:22 INFO New data server registered server_id=ds2 address=127.0.0.1:54524
+2025/07/07 23:51:22 INFO New data server registered server_id=ds0 address=127.0.0.1:54531
+2025/07/07 23:51:22 INFO New data server registered server_id=ds1 address=127.0.0.1:54533
+2025/07/07 23:51:22 INFO New data server registered server_id=ds2 address=127.0.0.1:54535
+       5	 209584183 ns/op
+BenchmarkWriteRead/128_mib-8       	2025/07/07 23:51:24 INFO New data server registered server_id=ds0 address=127.0.0.1:54542
+2025/07/07 23:51:24 INFO New data server registered server_id=ds1 address=127.0.0.1:54544
+2025/07/07 23:51:24 INFO New data server registered server_id=ds2 address=127.0.0.1:54546
+2025/07/07 23:51:24 INFO New data server registered server_id=ds0 address=127.0.0.1:54553
+2025/07/07 23:51:24 INFO New data server registered server_id=ds1 address=127.0.0.1:54555
+2025/07/07 23:51:24 INFO New data server registered server_id=ds2 address=127.0.0.1:54557
+2025/07/07 23:51:25 INFO New data server registered server_id=ds0 address=127.0.0.1:54564
+2025/07/07 23:51:25 INFO New data server registered server_id=ds1 address=127.0.0.1:54566
+2025/07/07 23:51:25 INFO New data server registered server_id=ds2 address=127.0.0.1:54568
+       5	 207131550 ns/op
+BenchmarkWriteRead/128_mib-8       	2025/07/07 23:51:26 INFO New data server registered server_id=ds0 address=127.0.0.1:54575
+2025/07/07 23:51:26 INFO New data server registered server_id=ds1 address=127.0.0.1:54577
+2025/07/07 23:51:26 INFO New data server registered server_id=ds2 address=127.0.0.1:54579
+2025/07/07 23:51:27 INFO New data server registered server_id=ds0 address=127.0.0.1:54586
+2025/07/07 23:51:27 INFO New data server registered server_id=ds1 address=127.0.0.1:54588
+2025/07/07 23:51:27 INFO New data server registered server_id=ds2 address=127.0.0.1:54590
+2025/07/07 23:51:27 INFO New data server registered server_id=ds0 address=127.0.0.1:54597
+2025/07/07 23:51:27 INFO New data server registered server_id=ds1 address=127.0.0.1:54599
+2025/07/07 23:51:27 INFO New data server registered server_id=ds2 address=127.0.0.1:54601
+       5	 203694908 ns/op
+BenchmarkWriteRead/128_mib-8       	2025/07/07 23:51:29 INFO New data server registered server_id=ds0 address=127.0.0.1:54608
+2025/07/07 23:51:29 INFO New data server registered server_id=ds1 address=127.0.0.1:54610
+2025/07/07 23:51:29 INFO New data server registered server_id=ds2 address=127.0.0.1:54612
+2025/07/07 23:51:29 INFO New data server registered server_id=ds0 address=127.0.0.1:54619
+2025/07/07 23:51:29 INFO New data server registered server_id=ds1 address=127.0.0.1:54621
+2025/07/07 23:51:29 INFO New data server registered server_id=ds2 address=127.0.0.1:54623
+2025/07/07 23:51:30 INFO New data server registered server_id=ds0 address=127.0.0.1:54630
+2025/07/07 23:51:30 INFO New data server registered server_id=ds1 address=127.0.0.1:54632
+2025/07/07 23:51:30 INFO New data server registered server_id=ds2 address=127.0.0.1:54634
+       5	 202007958 ns/op
+BenchmarkWriteRead/128_mib-8       	2025/07/07 23:51:31 INFO New data server registered server_id=ds0 address=127.0.0.1:54643
+2025/07/07 23:51:31 INFO New data server registered server_id=ds1 address=127.0.0.1:54645
+2025/07/07 23:51:31 INFO New data server registered server_id=ds2 address=127.0.0.1:54647
+2025/07/07 23:51:31 INFO New data server registered server_id=ds0 address=127.0.0.1:54655
+2025/07/07 23:51:31 INFO New data server registered server_id=ds1 address=127.0.0.1:54657
+2025/07/07 23:51:31 INFO New data server registered server_id=ds2 address=127.0.0.1:54659
+2025/07/07 23:51:32 INFO New data server registered server_id=ds0 address=127.0.0.1:54666
+2025/07/07 23:51:32 INFO New data server registered server_id=ds1 address=127.0.0.1:54668
+2025/07/07 23:51:32 INFO New data server registered server_id=ds2 address=127.0.0.1:54670
+       5	 217760650 ns/op
+BenchmarkWriteRead/128_mib-8       	2025/07/07 23:51:33 INFO New data server registered server_id=ds0 address=127.0.0.1:54678
+2025/07/07 23:51:33 INFO New data server registered server_id=ds1 address=127.0.0.1:54680
+2025/07/07 23:51:33 INFO New data server registered server_id=ds2 address=127.0.0.1:54682
+2025/07/07 23:51:34 INFO New data server registered server_id=ds0 address=127.0.0.1:54689
+2025/07/07 23:51:34 INFO New data server registered server_id=ds1 address=127.0.0.1:54691
+2025/07/07 23:51:34 INFO New data server registered server_id=ds2 address=127.0.0.1:54693
+2025/07/07 23:51:35 INFO New data server registered server_id=ds0 address=127.0.0.1:54700
+2025/07/07 23:51:35 INFO New data server registered server_id=ds1 address=127.0.0.1:54702
+2025/07/07 23:51:35 INFO New data server registered server_id=ds2 address=127.0.0.1:54704
+       5	 214081567 ns/op
+BenchmarkWriteRead/128_mib-8       	2025/07/07 23:51:36 INFO New data server registered server_id=ds0 address=127.0.0.1:54711
+2025/07/07 23:51:36 INFO New data server registered server_id=ds1 address=127.0.0.1:54713
+2025/07/07 23:51:36 INFO New data server registered server_id=ds2 address=127.0.0.1:54715
+2025/07/07 23:51:36 INFO New data server registered server_id=ds0 address=127.0.0.1:54722
+2025/07/07 23:51:36 INFO New data server registered server_id=ds1 address=127.0.0.1:54724
+2025/07/07 23:51:36 INFO New data server registered server_id=ds2 address=127.0.0.1:54726
+2025/07/07 23:51:37 INFO New data server registered server_id=ds0 address=127.0.0.1:54733
+2025/07/07 23:51:37 INFO New data server registered server_id=ds1 address=127.0.0.1:54735
+2025/07/07 23:51:37 INFO New data server registered server_id=ds2 address=127.0.0.1:54737
+       5	 211108700 ns/op
+BenchmarkWriteRead/128_mib-8       	2025/07/07 23:51:38 INFO New data server registered server_id=ds0 address=127.0.0.1:54744
+2025/07/07 23:51:38 INFO New data server registered server_id=ds1 address=127.0.0.1:54746
+2025/07/07 23:51:38 INFO New data server registered server_id=ds2 address=127.0.0.1:54748
+2025/07/07 23:51:39 INFO New data server registered server_id=ds0 address=127.0.0.1:54755
+2025/07/07 23:51:39 INFO New data server registered server_id=ds1 address=127.0.0.1:54757
+2025/07/07 23:51:39 INFO New data server registered server_id=ds2 address=127.0.0.1:54759
+2025/07/07 23:51:40 INFO New data server registered server_id=ds0 address=127.0.0.1:54766
+2025/07/07 23:51:40 INFO New data server registered server_id=ds1 address=127.0.0.1:54768
+2025/07/07 23:51:40 INFO New data server registered server_id=ds2 address=127.0.0.1:54770
+       5	 219877550 ns/op
+BenchmarkWriteRead/128_mib-8       	2025/07/07 23:51:41 INFO New data server registered server_id=ds0 address=127.0.0.1:54777
+2025/07/07 23:51:41 INFO New data server registered server_id=ds1 address=127.0.0.1:54779
+2025/07/07 23:51:41 INFO New data server registered server_id=ds2 address=127.0.0.1:54781
+2025/07/07 23:51:41 INFO New data server registered server_id=ds0 address=127.0.0.1:54788
+2025/07/07 23:51:41 INFO New data server registered server_id=ds1 address=127.0.0.1:54790
+2025/07/07 23:51:41 INFO New data server registered server_id=ds2 address=127.0.0.1:54792
+2025/07/07 23:51:42 INFO New data server registered server_id=ds0 address=127.0.0.1:54799
+2025/07/07 23:51:42 INFO New data server registered server_id=ds1 address=127.0.0.1:54801
+2025/07/07 23:51:42 INFO New data server registered server_id=ds2 address=127.0.0.1:54803
+       5	 205304117 ns/op
+PASS
+ok  	github.com/zaibon/dfs/e2e	122.973s

@@ -35,3 +35,7 @@ build: build-meta build-data build-client
 start:
     pkill tmux || true
     {{BIN_DIR}}/start.sh
+
+bench:
+	mkdir -p e2e/results
+	go test -run='^$' -bench=. -count=10 ./e2e > ./e2e/results/$(git rev-parse HEAD).txt
