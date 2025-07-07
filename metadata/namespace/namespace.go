@@ -2,6 +2,7 @@ package namespace
 
 import (
 	"errors"
+	"fmt"
 	"path"
 	"strings"
 	"sync"
@@ -20,6 +21,10 @@ type Inode struct {
 	Children   map[string]*Inode // Only valid if IsDir
 	Chunks     []types.ChunkID   // Only valid if !IsDir
 	Attributes Attributes
+}
+
+func (i *Inode) AddChunks(chunkID ...types.ChunkID) {
+	i.Chunks = append(i.Chunks, chunkID...)
 }
 
 type Tree struct {
@@ -108,23 +113,29 @@ func (t *Tree) FinalizeWrite(filePath string) error {
 	return nil
 }
 
-func (t *Tree) DeleteFile(filePath string) error {
+func (t *Tree) DeleteFile(filePath string) ([]types.ChunkID, error) {
 	t.lock.Lock()
 	defer t.lock.Unlock()
 
+	inode, err := t.traverse(filePath)
+	if err != nil {
+		return nil, fmt.Errorf("failed to traverse to file: %w", err)
+	}
+
+	chunks := make([]types.ChunkID, len(inode.Chunks))
+	copy(chunks, inode.Chunks)
+
 	parent, _, err := t.traverseToParent(filePath)
 	if err != nil {
-		return err
+		return nil, fmt.Errorf("failed to traverse to parent: %w", err)
 	}
 	if !parent.IsDir {
-		return errors.New("file parent should be a directory")
+		return nil, errors.New("file parent should be a directory")
 	}
 
-	fileName := path.Base(filePath)
+	delete(parent.Children, inode.Name)
 
-	delete(parent.Children, fileName)
-
-	return nil
+	return chunks, nil
 }
 
 // GetFileChunks returns a copy of the chunk IDs for a file

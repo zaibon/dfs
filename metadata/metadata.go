@@ -130,9 +130,7 @@ func (ms *MetadataServer) CreateFile(ctx context.Context, req *proto.CreateFileR
 
 	// Store chunkIDs in the namespace tree
 	if inode != nil {
-		// TODO: having access to the inode here is a bit awkward, but we need to store chunk IDs
-		// we might want to abstract that with a method instead of a pointer, let's see
-		inode.Chunks = append(inode.Chunks, chunkIDs...)
+		inode.AddChunks(chunkIDs...)
 	}
 
 	return resp, nil
@@ -205,8 +203,16 @@ func (ms *MetadataServer) Heartbeat(ctx context.Context, req *proto.HeartbeatReq
 		}
 		ms.dataServers[serverID] = info
 
-		// // Register all chunks for this server
-		// ms.chunkMgr.RegisterChunks(serverID, req.ChunkIds)
+		// Register all chunks for this server
+		chunksIDs := make([]types.ChunkID, 0, len(req.ChunkIds))
+		for _, id := range req.ChunkIds {
+			chunkID, err := types.ParseChunkID(id)
+			if err != nil {
+				return nil, status.Errorf(codes.InvalidArgument, "invalid chunk ID %s: %v", id, err)
+			}
+			chunksIDs = append(chunksIDs, chunkID)
+		}
+		ms.chunkMgr.RegisterChunks(serverID, chunksIDs)
 
 		slog.Info("New data server registered",
 			"server_id", serverID, "address", req.Address)
@@ -222,12 +228,7 @@ func (ms *MetadataServer) DeleteFile(ctx context.Context, req *proto.DeleteFileR
 	ms.mu.Lock()
 	defer ms.mu.Unlock()
 
-	if err := ms.ns.DeleteFile(req.Filename); err != nil {
-		return nil, status.Errorf(codes.NotFound, "file not found: %v", err)
-	}
-
-	// Remove all chunks from chunk manager
-	chunks, err := ms.ns.GetFileChunks(req.Filename)
+	chunks, err := ms.ns.DeleteFile(req.Filename)
 	if err != nil {
 		return nil, status.Errorf(codes.NotFound, "file not found: %v", err)
 	}

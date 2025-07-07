@@ -154,7 +154,7 @@ func TestDeleteFileSuccess(t *testing.T) {
 	}
 
 	// Delete /a/b
-	err = tree.DeleteFile("/a/b")
+	_, err = tree.DeleteFile("/a/b")
 	if err != nil {
 		t.Fatalf("DeleteFile failed: %v", err)
 	}
@@ -177,7 +177,7 @@ func TestDeleteFileSuccess(t *testing.T) {
 
 func TestDeleteFileNotExist(t *testing.T) {
 	tree := NewTree()
-	err := tree.DeleteFile("/non/existent/file")
+	_, err := tree.DeleteFile("/non/existent/file")
 	if err == nil {
 		t.Error("expected error when deleting a non-existent file")
 	}
@@ -192,7 +192,7 @@ func TestDeleteFileOnDirectory(t *testing.T) {
 	}
 
 	// DeleteFile should be able to delete a directory as well
-	err = tree.DeleteFile("/a")
+	_, err = tree.DeleteFile("/a")
 	if err != nil {
 		t.Fatalf("DeleteFile on directory failed: %v", err)
 	}
@@ -206,7 +206,7 @@ func TestDeleteFileOnDirectory(t *testing.T) {
 
 func TestDeleteFileRoot(t *testing.T) {
 	tree := NewTree()
-	err := tree.DeleteFile("/")
+	_, err := tree.DeleteFile("/")
 	if err == nil {
 		t.Error("expected error when trying to delete the root directory")
 	}
@@ -221,7 +221,7 @@ func TestDeleteFileWithNonDirParent(t *testing.T) {
 	}
 
 	// Try to delete /foo/bar, where /foo is a file, not a directory
-	err = tree.DeleteFile("/foo/bar")
+	_, err = tree.DeleteFile("/foo/bar")
 	if err == nil {
 		t.Error("expected error when parent component of path to delete is a file")
 	}
